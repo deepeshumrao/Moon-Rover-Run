@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Moon Rover Run</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <canvas id="game" aria-label="Moon Rover Run game canvas"></canvas>
+
+      <section class="hud" aria-live="polite">
+        <div class="brand-panel">
+          <p class="eyebrow">Original Hill-Drive Adventure</p>
+          <h1>Moon Rover Run</h1>
+          <p class="subtitle">
+            A fresh lunar spin on a side-scrolling hill climber.
+          </p>
+        </div>
+
+        <div class="stats-panel">
+          <div class="stat-card">
+            <span>Distance</span>
+            <strong id="distanceValue">0 m</strong>
+          </div>
+          <div class="stat-card">
+            <span>Crystals</span>
+            <strong id="coinValue">0</strong>
+          </div>
+          <div class="stat-card fuel-card">
+            <span>Fuel</span>
+            <strong id="fuelValue">100%</strong>
+            <div class="fuel-bar">
+              <div id="fuelFill" class="fuel-fill"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="help-panel">
+        <div>
+          <span>Drive</span>
+          <strong>W / Up</strong>
+        </div>
+        <div>
+          <span>Brake / Reverse</span>
+          <strong>S / Down</strong>
+        </div>
+        <div>
+          <span>Tilt</span>
+          <strong>A D / Left Right</strong>
+        </div>
+      </section>
+
+      <section id="messageCard" class="message-card visible" aria-live="polite">
+        <div class="message-badge">Mission Control</div>
+        <h2 id="messageTitle">Moon Rover Run</h2>
+        <p id="messageText">
+          Launch across neon lunar ridges, grab energy cells, and keep the rover
+          balanced over every crater.
+        </p>
+        <button id="restartButton" type="button">Launch Mission</button>
+      </section>
+
+      <section class="touch-controls" aria-label="Touch controls">
+        <button class="touch-button" data-control="tiltLeft" type="button">
+          Left
+        </button>
+        <button class="touch-button" data-control="backward" type="button">
+          Brake
+        </button>
+        <button class="touch-button accent" data-control="forward" type="button">
+          Drive
+        </button>
+        <button class="touch-button" data-control="tiltRight" type="button">
+          Right
+        </button>
+      </section>
+    </main>
+
+    <script src="game.js"></script>
+  </body>
+</html>

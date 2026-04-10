@@ -1,0 +1,326 @@
+:root {
+  --bg-top: #09111f;
+  --bg-mid: #10203b;
+  --bg-bottom: #1d1145;
+  --card: rgba(7, 12, 26, 0.7);
+  --card-border: rgba(141, 194, 255, 0.22);
+  --text: #f5f7ff;
+  --muted: rgba(230, 238, 255, 0.72);
+  --accent: #58f1f7;
+  --accent-strong: #f7c948;
+  --danger: #ff7b8f;
+  --success: #80f1a6;
+  --shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at top left, rgba(88, 241, 247, 0.08), transparent 28%),
+    radial-gradient(circle at top right, rgba(247, 201, 72, 0.08), transparent 25%),
+    linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 55%, var(--bg-bottom) 100%);
+  color: var(--text);
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+}
+
+body {
+  position: relative;
+}
+
+.app-shell {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+#game {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.hud,
+.help-panel,
+.message-card,
+.touch-controls {
+  position: absolute;
+  z-index: 2;
+}
+
+.hud {
+  inset: 24px 24px auto;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  pointer-events: none;
+}
+
+.brand-panel,
+.stats-panel,
+.help-panel,
+.message-card,
+.touch-button {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  backdrop-filter: blur(14px);
+  box-shadow: var(--shadow);
+}
+
+.brand-panel {
+  max-width: 360px;
+  padding: 18px 20px;
+  border-radius: 22px;
+}
+
+.eyebrow,
+.message-badge {
+  margin: 0 0 8px;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.24em;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.brand-panel h1,
+.message-card h2 {
+  margin: 0;
+  font-family: Bahnschrift, "Franklin Gothic Medium", "Trebuchet MS", sans-serif;
+  letter-spacing: 0.03em;
+}
+
+.brand-panel h1 {
+  font-size: clamp(1.7rem, 4vw, 2.6rem);
+}
+
+.subtitle,
+.message-card p,
+.help-panel span,
+.stat-card span {
+  color: var(--muted);
+}
+
+.subtitle {
+  margin: 10px 0 0;
+  line-height: 1.4;
+}
+
+.stats-panel {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(110px, 1fr));
+  gap: 12px;
+  padding: 14px;
+  border-radius: 22px;
+  min-width: min(460px, 60vw);
+}
+
+.stat-card {
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.stat-card span {
+  display: block;
+  font-size: 0.78rem;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.stat-card strong {
+  font-size: 1.2rem;
+}
+
+.fuel-card {
+  min-width: 160px;
+}
+
+.fuel-bar {
+  margin-top: 10px;
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.fuel-fill {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, var(--danger), var(--accent-strong), var(--success));
+  transform-origin: left center;
+}
+
+.help-panel {
+  left: 24px;
+  bottom: 24px;
+  display: flex;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 20px;
+}
+
+.help-panel div {
+  display: grid;
+  gap: 4px;
+}
+
+.help-panel strong {
+  font-family: Bahnschrift, "Franklin Gothic Medium", "Trebuchet MS", sans-serif;
+  font-size: 0.92rem;
+}
+
+.message-card {
+  left: 50%;
+  top: 50%;
+  width: min(480px, calc(100vw - 40px));
+  transform: translate(-50%, -50%) scale(0.96);
+  padding: 26px;
+  border-radius: 28px;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 180ms ease,
+    transform 180ms ease;
+}
+
+.message-card.visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.message-card p {
+  line-height: 1.6;
+  margin: 14px 0 22px;
+}
+
+#restartButton {
+  appearance: none;
+  border: none;
+  border-radius: 999px;
+  padding: 14px 22px;
+  font: inherit;
+  font-weight: 700;
+  color: #071523;
+  background: linear-gradient(135deg, var(--accent), #bff7fb);
+  cursor: pointer;
+  transition:
+    transform 120ms ease,
+    box-shadow 120ms ease;
+  box-shadow: 0 12px 30px rgba(88, 241, 247, 0.35);
+}
+
+#restartButton:hover,
+#restartButton:focus-visible,
+.touch-button:hover,
+.touch-button:focus-visible {
+  transform: translateY(-1px);
+}
+
+.touch-controls {
+  right: 24px;
+  bottom: 24px;
+  display: none;
+  gap: 12px;
+}
+
+.touch-button {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 18px;
+  min-width: 74px;
+  min-height: 74px;
+  padding: 14px 16px;
+  font: inherit;
+  color: var(--text);
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+.touch-button.accent {
+  background:
+    radial-gradient(circle at top, rgba(247, 201, 72, 0.3), transparent 58%),
+    rgba(255, 255, 255, 0.08);
+}
+
+.touch-button.active {
+  border-color: rgba(88, 241, 247, 0.6);
+  box-shadow: 0 0 0 2px rgba(88, 241, 247, 0.22) inset;
+}
+
+@media (max-width: 1024px) {
+  .hud {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .stats-panel {
+    min-width: auto;
+  }
+}
+
+@media (max-width: 820px) {
+  .brand-panel {
+    max-width: none;
+  }
+
+  .stats-panel {
+    grid-template-columns: repeat(2, minmax(120px, 1fr));
+  }
+
+  .help-panel {
+    display: none;
+  }
+
+  .touch-controls {
+    display: flex;
+  }
+}
+
+@media (max-width: 560px) {
+  .hud {
+    inset: 16px 16px auto;
+  }
+
+  .brand-panel,
+  .stats-panel {
+    border-radius: 18px;
+  }
+
+  .brand-panel,
+  .stats-panel,
+  .message-card {
+    padding: 16px;
+  }
+
+  .stats-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .touch-controls {
+    left: 16px;
+    right: 16px;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .touch-button {
+    min-width: 64px;
+    min-height: 64px;
+    flex: 1;
+  }
+}
